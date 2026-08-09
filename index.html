@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cousins Welfare | Loan Application</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7f8;color:#17202a}
+header{height:72px;background:#006b3c;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.logo{display:flex;align-items:center;gap:12px}.logo-icon{width:45px;height:45px;border-radius:50%;background:#ffd21c;color:#006b3c;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.logo h1{font-size:20px;margin:0}.logo small{font-size:11px}
+nav{display:flex;gap:25px}nav a{color:#fff;text-decoration:none;font-size:14px}
+.login-btn,.apply-btn,.btn{border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.login-btn{background:#ffd21c}.apply-btn,.btn-primary{background:#00a84f;color:#fff}.btn-secondary{background:#eef2f3;color:#344054}.btn-danger{background:#d92d20;color:#fff}.btn-approve{background:#067647;color:#fff;border:0;border-radius:7px;padding:8px 12px;font-weight:bold;cursor:pointer}.dashboard td .btn{margin:2px;padding:7px 10px;font-size:11px}.btn-danger{background:#d92d20;color:#fff}.dashboard td .btn{margin:2px;padding:7px 10px;font-size:11px}
+.page{display:grid;grid-template-columns:340px 1fr;min-height:calc(100vh - 72px)}
+.sidebar{background:linear-gradient(160deg,#031b27,#063d34);color:#fff;padding:55px 40px}.sidebar h2{font-size:38px;line-height:1.1;margin:0 0 18px}.sidebar p{line-height:1.6;color:#d5e4df}.apply-btn{width:100%;margin-top:15px}.secure{margin-top:20px;font-size:13px}
+.content{padding:32px}.card{background:#fff;border-radius:10px;padding:24px;box-shadow:0 3px 18px #0000000f;margin-bottom:22px}.card-title{color:#087b45;font-size:19px;font-weight:bold;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px;color:#344054}
+input,select,textarea{width:100%;border:1px solid #d0d5dd;border-radius:6px;padding:11px;font-size:14px}textarea{min-height:85px}
+.guarantor-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guarantor{border:1px solid #dfe6e2;border-radius:9px;padding:18px}.guarantor h3{color:#078046;font-size:15px}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f8faf9;padding:15px;border-radius:8px}.stat span{display:block;font-size:11px;color:#667085}.stat strong{font-size:20px;color:#087b45}
+.installment-box,.guarantee-total{background:#ecfdf3;border:1px solid #a6f4c5;border-radius:8px;padding:16px;margin-top:15px;color:#087b45}.installment-box strong{display:block;font-size:28px;margin:5px 0}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:10px;border-bottom:1px solid #eaecf0;text-align:left;font-size:13px}th{background:#f8fafc}
+.actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}.success{display:none;text-align:center}.success-icon{margin:auto;width:65px;height:65px;border-radius:50%;background:#dcfae6;color:#067647;display:flex;align-items:center;justify-content:center;font-size:32px}.reference{margin:20px 0;padding:15px;background:#f1f8f4;border-radius:8px;color:#087b45;font-weight:bold}
+.dashboard{display:none}.dashboard-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}.dashboard-stat{background:#fff;padding:18px;border-radius:9px;box-shadow:0 2px 10px #0000000b}.dashboard-stat small{color:#667085}.dashboard-stat strong{display:block;font-size:22px;margin-top:7px}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}.pending{background:#fff4cc;color:#8a6100}.approved{background:#dcfae6;color:#067647}.rejected{background:#fee4e2;color:#b42318}
+@media(max-width:1000px){.page{grid-template-columns:1fr}.sidebar{display:none}nav{display:none}.dashboard-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.content{padding:15px}.form-grid,.guarantor-grid{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr 1fr}header{padding:0 15px}.logo h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><div class="logo-icon">CW</div><div><h1>COUSINS WELFARE</h1><small>LOAN APPLICATION SYSTEM</small></div></div>
+<nav><a href="#" onclick="showLoan()">Home</a><a href="#" onclick="showLoan()">Apply for Loan</a><a href="#" onclick="showAdmin()">Admin</a></nav>
+<button class="login-btn" onclick="showAdmin()">Admin Login</button>
+</header>
+
+<div class="page">
+<aside class="sidebar">
+<h2>Need Financial<br>Support?</h2>
+<p>Apply for a welfare loan easily with automatic repayment calculations and flexible repayment plans.</p>
+<button class="apply-btn" onclick="showLoan()">✍ Apply for Loan →</button>
+<div class="secure">🛡 Safe • Secure • Transparent</div>
+</aside>
+
+<main class="content">
+<section id="loanSection">
+<div class="card">
+<div class="card-title">📄 LOAN APPLICATION FORM</div>
+<div class="form-grid">
+<div><label>Full Name *</label><input id="fullName" required></div>
+<div><label>Member Number *</label><input id="memberNumber" required></div>
+<div><label>National ID Number *</label><input id="nationalId" required></div>
+<div><label>Phone Number *</label><input id="phone" required></div>
+<div><label>Email Address *</label><input id="email" type="email" required></div>
+<div><label>Residential Address</label><input id="address"></div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">💰 LOAN DETAILS</div>
+<div class="form-grid">
+<div><label>Loan Amount (KES) *</label><input id="loanAmount" type="number" min="1" oninput="calculateLoan()"></div>
+<div><label>Repayment Period *</label><select id="period" onchange="calculateLoan()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>9</option><option selected>12</option><option>18</option><option>24</option></select></div>
+<div><label>Interest Rate</label><input value="5% per month" disabled></div>
+<div><label>Disbursement Method</label><select id="method"><option>M-Pesa</option><option>Bank Transfer</option></select></div>
+<div class="full"><label>Purpose of Loan *</label><textarea id="purpose" required></textarea></div>
+</div>
+<div class="installment-box"><small>Estimated Monthly Installment</small><strong id="monthlyInstallment">KSh 0.00</strong><small>Flat interest: 5% per month</small></div>
+</div>
+
+<div class="card">
+<div class="card-title">👥 GUARANTORS INFORMATION</div>
+<div class="guarantor-grid">
+<div class="guarantor">
+<h3>GUARANTOR 1</h3>
+<label>Full Name *</label><input id="g1name">
+<label>Member Number *</label><input id="g1member">
+<label>Phone Number *</label><input id="g1phone">
+<label>National ID *</label><input id="g1id">
+<label>Amount Guaranteed (KES) *</label><input id="g1amount" type="number" oninput="calculateGuarantee()">
+<label><input type="checkbox" id="g1consent"> I agree to guarantee this loan</label>
+</div>
+<div class="guarantor">
+<h3>GUARANTOR 2</h3>
+<label>Full Name *</label><input id="g2name">
+<label>Member Number *</label><input id="g2member">
+<label>Phone Number *</label><input id="g2phone">
+<label>National ID *</label><input id="g2id">
+<label>Amount Guaranteed (KES) *</label><input id="g2amount" type="number" oninput="calculateGuarantee()">
+<label><input type="checkbox" id="g2consent"> I agree to guarantee this loan</label>
+</div>
+</div>
+<div class="guarantee-total">Total Guaranteed: <strong id="guaranteedTotal">KSh 0.00</strong><br><small id="guaranteeMessage">Enter the loan and guarantor amounts.</small></div>
+</div>
+
+<div class="card">
+<div class="card-title">🧮 LOAN CALCULATION SUMMARY</div>
+<div class="summary-grid">
+<div class="stat"><span>Loan Amount</span><strong id="summaryPrincipal">KSh 0.00</strong></div>
+<div class="stat"><span>Interest Rate</span><strong>5%</strong></div>
+<div class="stat"><span>Total Interest</span><strong id="summaryInterest">KSh 0.00</strong></div>
+<div class="stat"><span>Total Repayable</span><strong id="summaryTotal">KSh 0.00</strong></div>
+</div>
+<div style="overflow:auto"><table><thead><tr><th>#</th><th>Due Date</th><th>Installment</th><th>Balance</th></tr></thead><tbody id="repaymentTable"></tbody></table></div>
+</div>
+
+<div class="card">
+<div class="card-title">🔐 SUBMIT APPLICATION</div>
+<label><input type="checkbox" id="declaration"> I confirm that all information provided is correct.</label>
+<div class="actions"><button class="btn btn-primary" onclick="submitApplication()">✈ Submit Application</button><button class="btn btn-secondary" onclick="calculateLoan()">↻ Recalculate</button></div>
+</div>
+</section>
+
+<section id="successSection" class="card success">
+<div class="success-icon">✓</div><h2>Application Submitted</h2>
+<p>Your loan application has been recorded successfully.</p>
+<div class="reference">Application Number: <span id="applicationNumber"></span></div>
+<p>Status: <strong>Pending Approval</strong></p>
+<div class="actions" style="justify-content:center">
+<button class="btn btn-primary" onclick="downloadApplication()">⬇ Download Application</button>
+<button class="btn btn-secondary" onclick="printApplication()">🖨 Download / Save as PDF</button>
+<button class="btn btn-secondary" onclick="sendEmail()">✉ Email Application</button>
+</div>
+</section>
+
+<section id="adminSection" class="dashboard">
+<div class="card">
+<div class="card-title">COUSINS WELFARE ADMIN DASHBOARD</div>
+<div class="dashboard-stats">
+<div class="dashboard-stat"><small>Total Applications</small><strong id="totalApplications">0</strong></div>
+<div class="dashboard-stat"><small>Pending</small><strong id="pendingApplications">0</strong></div>
+<div class="dashboard-stat"><small>Approved</small><strong id="approvedApplications">0</strong></div>
+<div class="dashboard-stat"><small>Total Requested</small><strong id="totalRequested">KSh 0</strong></div>
+<div class="dashboard-stat"><small>Total Disbursed</small><strong id="totalDisbursed">KSh 0</strong></div>
+</div>
+
+<div class="actions">
+<button class="btn btn-primary" onclick="loadAdmin()">↻ Refresh Applications</button>
+<button class="btn btn-secondary" onclick="showLoan()">← Back to Loan Application</button>
+</div>
+
+<div style="overflow:auto;margin-top:20px">
+<table>
+<thead>
+<tr>
+<th>Reference</th><th>Applicant</th><th>Amount</th><th>Date</th><th>Status</th><th>ADMIN ACTIONS</th>
+</tr>
+</thead>
+<tbody id="adminTable"></tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const RATE=5, EMAIL="moseisaac5@gmail.com";
+
+let currentApplication=null;
+const money=n=>"KSh "+Number(n||0).toLocaleString("en-KE",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function calculateLoan(){
+ const amount=+document.getElementById("loanAmount").value||0;
+ const months=+document.getElementById("period").value||1;
+ const interest=amount*.05*months, total=amount+interest, installment=total/months;
+ document.getElementById("monthlyInstallment").textContent=money(installment);
+ document.getElementById("summaryPrincipal").textContent=money(amount);
+ document.getElementById("summaryInterest").textContent=money(interest);
+ document.getElementById("summaryTotal").textContent=money(total);
+ let balance=total, rows="", today=new Date();
+ for(let i=1;i<=months;i++){let d=new Date(today);d.setMonth(d.getMonth()+i);let pay=i===months?balance:installment;balance-=pay;rows+=`<tr><td>${i}</td><td>${d.toLocaleDateString("en-KE")}</td><td>${money(pay)}</td><td>${money(Math.max(0,balance))}</td></tr>`}
+ document.getElementById("repaymentTable").innerHTML=rows;
+ calculateGuarantee();
+}
+function calculateGuarantee(){
+ const loan=+document.getElementById("loanAmount").value||0,g=(+document.getElementById("g1amount").value||0)+(+document.getElementById("g2amount").value||0);
+ document.getElementById("guaranteedTotal").textContent=money(g);
+ const m=document.getElementById("guaranteeMessage");
+ m.textContent=g>=loan&&loan>0?"✓ Guarantor coverage is sufficient.":"⚠ Guarantors must cover at least the loan amount.";
+ m.style.color=g>=loan&&loan>0?"#067647":"#b42318";
+}
+function valid(){
+ const ids=["fullName","memberNumber","nationalId","phone","email","loanAmount","purpose","g1name","g1member","g1phone","g1id","g1amount","g2name","g2member","g2phone","g2id","g2amount"];
+ for(const id of ids){if(!document.getElementById(id).value){alert("Please complete all required fields.");document.getElementById(id).focus();return false}}
+ if(!g1consent.checked||!g2consent.checked){alert("Both guarantors must give consent.");return false}
+ if(!declaration.checked){alert("Please confirm the declaration.");return false}
+ const loan=+loanAmount.value,g=(+g1amount.value||0)+(+g2amount.value||0);
+ if(g<loan){alert("Total guarantor amount must cover the loan amount.");return false}
+ return true;
+}
+function submitApplication(){
+ if(!valid())return;
+ const amount=+loanAmount.value,months=+period.value,interest=amount*.05*months,total=amount+interest,installment=total/months;
+ currentApplication={
+  ref:"CWLA-2026-"+Math.floor(100000+Math.random()*900000),
+  date:new Date().toISOString(),
+  applicant:{name:fullName.value,member:memberNumber.value,id:nationalId.value,phone:phone.value,email:email.value,address:address.value},
+  loan:{amount,months,interestRate:5,interest,total,installment,purpose:purpose.value,method:method.value},
+  guarantors:[{name:g1name.value,member:g1member.value,phone:g1phone.value,id:g1id.value,amount:+g1amount.value},{name:g2name.value,member:g2member.value,phone:g2phone.value,id:g2id.value,amount:+g2amount.value}],
+  status:"Pending",approvedAmount:0,approvedBy:"",approvalDate:""
+ };
+ let apps=JSON.parse(localStorage.getItem("cousinsWelfareApplications")||"[]");apps.push(currentApplication);localStorage.setItem("cousinsWelfareApplications",JSON.stringify(apps));
+ loanSection.style.display="none";successSection.style.display="block";applicationNumber.textContent=currentApplication.ref;window.scrollTo(0,0);
+}
+function downloadApplication(){
+ if(!currentApplication){
+   alert("No application found.");
+   return;
+ }
+
+ if(!window.jspdf || !window.jspdf.jsPDF){
+   alert("The PDF engine could not load. Please check your internet connection and try again.");
+   return;
+ }
+
+ const { jsPDF } = window.jspdf;
+ const a=currentApplication, g1=a.guarantors[0], g2=a.guarantors[1];
+ const doc=new jsPDF({unit:"mm",format:"a4"});
+ const pageW=210, margin=15;
+ let y=15;
+
+ function heading(text){
+   doc.setFillColor(0,107,60);
+   doc.roundedRect(margin,y,pageW-30,10,2,2,"F");
+   doc.setTextColor(255,255,255);
+   doc.setFont("helvetica","bold");
+   doc.setFontSize(12);
+   doc.text(text,margin+5,y+6.7);
+   y+=15;
+   doc.setTextColor(23,32,42);
+ }
+
+ function row(label,value){
+   if(y>275){doc.addPage(); y=15;}
+   doc.setFillColor(244,248,246);
+   doc.rect(margin,y,55,8,"F");
+   doc.setDrawColor(210,220,215);
+   doc.rect(margin,y,180,8);
+   doc.line(margin+55,y,margin+55,y+8);
+   doc.setFont("helvetica","bold"); doc.setFontSize(9);
+   doc.text(String(label),margin+3,y+5.3);
+   doc.setFont("helvetica","normal");
+   const lines=doc.splitTextToSize(String(value ?? ""),120);
+   doc.text(lines,margin+59,y+5.3);
+   y += Math.max(8, lines.length*4.2);
+ }
+
+ function guarantorBox(title,g){
+   if(y>235){doc.addPage(); y=15;}
+   doc.setFillColor(255,210,28);
+   doc.roundedRect(margin,y,180,8,2,2,"F");
+   doc.setTextColor(0,70,40);
+   doc.setFont("helvetica","bold"); doc.setFontSize(10);
+   doc.text(title,margin+5,y+5.3);
+   y+=11;
+   doc.setTextColor(23,32,42);
+   row("Full Name",g.name);
+   row("Member Number",g.member);
+   row("Phone",g.phone);
+   row("National ID",g.id);
+   row("Amount Guaranteed",money(g.amount));
+   y+=3;
+ }
+
+ // Header
+ doc.setFillColor(0,107,60);
+ doc.rect(0,0,pageW,30,"F");
+ doc.setFillColor(255,210,28);
+ doc.circle(25,15,8,"F");
+ doc.setTextColor(0,107,60);
+ doc.setFont("helvetica","bold"); doc.setFontSize(8);
+ doc.text("CW",19.5,17.2);
+ doc.setTextColor(255,255,255);
+ doc.setFontSize(18);
+ doc.text("COUSINS WELFARE",40,13);
+ doc.setFontSize(10);
+ doc.text("LOAN APPLICATION FORM",40,20);
+
+ y=38;
+ doc.setFillColor(236,253,243);
+ doc.roundedRect(margin,y,180,18,2,2,"F");
+ doc.setTextColor(0,107,60);
+ doc.setFont("helvetica","bold"); doc.setFontSize(10);
+ doc.text("APPLICATION NUMBER: "+a.ref,margin+5,y+7);
+ doc.setFont("helvetica","normal"); doc.setFontSize(9);
+ doc.text("Date: "+new Date(a.date).toLocaleString(),margin+5,y+13);
+ y+=25;
+
+ heading("1. APPLICANT INFORMATION");
+ row("Full Name",a.applicant.name);
+ row("Member Number",a.applicant.member);
+ row("National ID",a.applicant.id);
+ row("Phone Number",a.applicant.phone);
+ row("Email Address",a.applicant.email);
+ row("Residential Address",a.applicant.address || "—");
+
+ heading("2. LOAN DETAILS");
+ row("Loan Amount",money(a.loan.amount));
+ row("Interest Rate",a.loan.interestRate+"% per month");
+ row("Repayment Period",a.loan.months+" months");
+ row("Total Interest",money(a.loan.interest));
+ row("Total Repayable",money(a.loan.total));
+ row("Monthly Installment",money(a.loan.installment));
+ row("Disbursement Method",a.loan.method);
+ row("Purpose of Loan",a.loan.purpose);
+
+ heading("3. GUARANTORS");
+ guarantorBox("GUARANTOR 1",g1);
+ guarantorBox("GUARANTOR 2",g2);
+
+ heading("4. DECLARATION");
+ const declaration =
+   "I confirm that the information provided in this loan application is true and correct. "
+   +"I understand that the loan is subject to Cousins Welfare rules and approval procedures. "
+   +"The guarantors listed above have consented to guarantee the loan.";
+ doc.setFont("helvetica","normal"); doc.setFontSize(9);
+ const declLines=doc.splitTextToSize(declaration,180);
+ doc.text(declLines,margin,y);
+ y+=declLines.length*4.5+8;
+
+ if(y>235){doc.addPage();y=15;}
+ doc.setFillColor(248,250,252);
+ doc.roundedRect(margin,y,180,35,2,2,"F");
+ doc.setTextColor(23,32,42);
+ doc.setFont("helvetica","bold");doc.setFontSize(9);
+ doc.text("Applicant Signature",margin+5,y+7);
+ doc.text("Guarantor 1 Signature",margin+65,y+7);
+ doc.text("Guarantor 2 Signature",margin+125,y+7);
+ doc.setDrawColor(80,80,80);
+ doc.line(margin+5,y+25,margin+55,y+25);
+ doc.line(margin+65,y+25,margin+115,y+25);
+ doc.line(margin+125,y+25,margin+175,y+25);
+ y+=43;
+
+ heading("5. OFFICIAL USE ONLY");
+ row("Application Status",a.status);
+ row("Approved Amount",a.status==="Approved"?money(a.approvedAmount):"Pending approval");
+ row("Approved By",a.approvedBy||"_______________________________");
+ row("Approval Date",a.approvalDate||"_______________________________");
+ if(a.status==="Rejected") row("Rejection Reason",a.rejectionReason||"Not specified");
+
+ doc.setFillColor(0,107,60);
+ doc.rect(0,287,pageW,10,"F");
+ doc.setTextColor(255,255,255);
+ doc.setFont("helvetica","normal");doc.setFontSize(8);
+ doc.text("Cousins Welfare Loan Application System • 5% Monthly Interest",pageW/2,293,"center");
+
+ doc.save(a.ref+"-Cousins-Welfare-Loan-Application.pdf");
+}
+
+function sendEmail(){
+ if(!currentApplication)return;
+ const a=currentApplication,subject=encodeURIComponent("Cousins Welfare Loan Application - "+a.ref),body=encodeURIComponent(`Loan Application ${a.ref}\nApplicant: ${a.applicant.name}\nPhone: ${a.applicant.phone}\nLoan Amount: ${money(a.loan.amount)}\nInterest: 5% per month\nPeriod: ${a.loan.months} months\nTotal Repayable: ${money(a.loan.total)}\nMonthly Installment: ${money(a.loan.installment)}\nPurpose: ${a.loan.purpose}\nGuarantor 1: ${a.guarantors[0].name}, ${a.guarantors[0].phone}\nGuarantor 2: ${a.guarantors[1].name}, ${a.guarantors[1].phone}`);
+ location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;
+}
+function showLoan(){loanSection.style.display="block";successSection.style.display="none";adminSection.style.display="none"}
+function showAdmin(){
+ const password=prompt("Enter Admin Password:");
+ if(password===null)return;
+ if(password!=="nyangau1997"){
+   alert("Incorrect admin password.");
+   return;
+ }
+ loanSection.style.display="none";
+ successSection.style.display="none";
+ adminSection.style.display="block";
+ loadAdmin();
+ window.scrollTo(0,0);
+}
+function loadAdmin(){
+ const apps=JSON.parse(localStorage.getItem("cousinsWelfareApplications")||"[]");
+
+ const total=apps.length;
+ const pending=apps.filter(a=>a.status==="Pending").length;
+ const approved=apps.filter(a=>a.status==="Approved").length;
+ const requested=apps.reduce((sum,a)=>sum+Number(a.loan?.amount||0),0);
+ const disbursed=apps.filter(a=>a.status==="Approved").reduce((sum,a)=>sum+Number(a.approvedAmount||a.loan?.amount||0),0);
+
+ document.getElementById("totalApplications").textContent=total;
+ document.getElementById("pendingApplications").textContent=pending;
+ document.getElementById("approvedApplications").textContent=approved;
+ document.getElementById("totalRequested").textContent=money(requested);
+ document.getElementById("totalDisbursed").textContent=money(disbursed);
+
+ const table=document.getElementById("adminTable");
+ if(!apps.length){
+   table.innerHTML='<tr><td colspan="6" style="text-align:center;padding:30px">No loan applications have been submitted yet.</td></tr>';
+   return;
+ }
+
+ table.innerHTML=apps.slice().reverse().map(a=>{
+   const status=(a.status||"Pending").toLowerCase();
+   let actions='<button class="btn btn-secondary" onclick="viewApplication(\''+a.ref+'\')">View</button>';
+   if(a.status==="Pending"){
+     actions+='<button class="btn btn-approve" onclick="approveLoan(\''+a.ref+'\')">✓ APPROVE LOAN</button>';
+     actions+='<button class="btn btn-danger" onclick="rejectLoan(\''+a.ref+'\')">✕ REJECT</button>';
+   }
+   return '<tr>'+
+     '<td>'+escapePrint(a.ref)+'</td>'+
+     '<td>'+escapePrint(a.applicant?.name||"")+'</td>'+
+     '<td>'+money(a.loan?.amount||0)+'</td>'+
+     '<td>'+new Date(a.date).toLocaleDateString()+'</td>'+
+     '<td><span class="status '+status+'">'+escapePrint(a.status||"Pending")+'</span></td>'+
+     '<td class="admin-actions">'+actions+'</td>'+
+     '</tr>';
+ }).join("");
+}
+
+
+
+function viewApplication(ref){
+ const apps=JSON.parse(localStorage.getItem("cousinsWelfareApplications")||"[]");
+ const a=apps.find(x=>x.ref===ref);
+ if(!a)return;
+ alert(
+ "APPLICATION: "+a.ref+"\n\n"+
+ "APPLICANT\nName: "+(a.applicant?.name||"")+
+ "\nMember: "+(a.applicant?.member||"")+
+ "\nPhone: "+(a.applicant?.phone||"")+
+ "\nID: "+(a.applicant?.id||"")+
+ "\n\nLOAN\nRequested: "+money(a.loan?.amount||0)+
+ "\nInterest: 5% per month"+
+ "\nPeriod: "+(a.loan?.months||"")+" months"+
+ "\nMonthly Installment: "+money(a.loan?.installment||0)+
+ "\n\nSTATUS: "+(a.status||"Pending")+
+ (a.status==="Approved" ? "\nApproved Amount: "+money(a.approvedAmount||0)+"\nApproved By: "+a.approvedBy+"\nApproval Date: "+a.approvalDate : "")
+ );
+}
+
+function approveLoan(ref){
+ const apps=JSON.parse(localStorage.getItem("cousinsWelfareApplications")||"[]");
+ const index=apps.findIndex(a=>a.ref===ref);
+ if(index===-1){alert("Application not found.");return;}
+
+ const application=apps[index];
+ if(application.status!=="Pending"){alert("This application has already been processed.");return;}
+
+ let amount=prompt("Enter APPROVED loan amount in KES:",String(application.loan.amount));
+ if(amount===null)return;
+ amount=Number(amount);
+
+ if(!Number.isFinite(amount)||amount<=0){
+   alert("Please enter a valid approved amount.");
+   return;
+ }
+ if(amount>Number(application.loan.amount)){
+   alert("Approved amount cannot exceed the requested amount.");
+   return;
+ }
+
+ const admin=prompt("Enter administrator name:");
+ if(admin===null || !admin.trim())return;
+
+ if(!confirm("Approve "+money(amount)+" for "+application.applicant.name+"?"))return;
+
+ application.status="Approved";
+ application.approvedAmount=amount;
+ application.approvedBy=admin.trim();
+ application.approvalDate=new Date().toLocaleString();
+
+ localStorage.setItem("cousinsWelfareApplications",JSON.stringify(apps));
+ loadAdmin();
+ alert("✓ Loan approved successfully.");
+}
+
+function rejectLoan(ref){
+ const apps=JSON.parse(localStorage.getItem("cousinsWelfareApplications")||"[]");
+ const index=apps.findIndex(a=>a.ref===ref);
+ if(index===-1){alert("Application not found.");return;}
+
+ const reason=prompt("Reason for rejection:");
+ if(reason===null)return;
+
+ const admin=prompt("Administrator name:");
+ if(admin===null || !admin.trim())return;
+
+ apps[index].status="Rejected";
+ apps[index].approvedAmount=0;
+ apps[index].approvedBy=admin.trim();
+ apps[index].approvalDate=new Date().toLocaleString();
+ apps[index].rejectionReason=reason.trim();
+
+ localStorage.setItem("cousinsWelfareApplications",JSON.stringify(apps));
+ loadAdmin();
+ alert("Loan rejected.");
+}
+
+function changeStatus(ref){
+ const apps=JSON.parse(localStorage.getItem("cousinsWelfareApplications")||"[]");
+ const a=apps.find(x=>x.ref===ref);
+ if(a && a.status==="Pending") approveLoan(ref);
+ else if(a) viewApplication(ref);
+}
+calculateLoan();
+</script>
+</body>
+</html>
